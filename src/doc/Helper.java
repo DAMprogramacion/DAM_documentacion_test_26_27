@@ -4,6 +4,9 @@ import java.util.List;
 
 public class Helper {
 
+    private Helper() {
+    }
+
     public static int obtenerNumeroCaracteresCadena(String frase) {
         return frase.length();
     }
@@ -42,6 +45,20 @@ public class Helper {
         }
         return contadorVocales;
     }
+    public static int obtenerNumeroConsonantesCadena(String frase) {
+        String fraseLimpia = frase.replaceAll("[\\W\\d_]", "");
+        int nVocales = obtenerNumeroVocalesCadena_1(fraseLimpia);
+        return fraseLimpia.length() - nVocales;
+    }
+    public static int obtenerPalabrasCadena(String frase) {
+        return frase.split("\s+").length;
+    }
+    public static boolean contienePalabra(String frase, String palabra) {
+        return frase.toLowerCase().contains(palabra.toLowerCase());
+    }
+
+
+
 
 }
 
